@@ -18,6 +18,8 @@
 # misc
 *.pem
 
+.idea/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

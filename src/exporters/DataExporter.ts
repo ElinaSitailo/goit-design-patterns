@@ -1,5 +1,5 @@
-import { UserData } from "../data/UserData";
 import fetch from "node-fetch";
+import type { UserData } from "../data/UserData";
 
 export abstract class DataExporter {
   protected data: UserData[] = [];
@@ -16,17 +16,16 @@ export abstract class DataExporter {
 
   protected async load() {
     const response = await fetch("https://jsonplaceholder.typicode.com/users");
-    const users = await response.json();
-    this.data = users.map((user: any) => ({
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      phone: user.phone
-    }));
+    if (!response.ok) {
+      throw new Error(`Could not load users: HTTP ${response.status}`);
+    }
+    this.data = await response.json() as UserData[];
   }
 
   protected transform() {
-    this.data.sort((a, b) => a.name.localeCompare(b.name));
+    this.data = this.data
+      .map(({ id, name, email, phone }) => ({ id, name, email, phone }))
+      .sort((a, b) => a.name.localeCompare(b.name));
   }
 
   protected beforeRender() {

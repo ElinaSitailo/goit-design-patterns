@@ -1,6 +1,5 @@
 import { DataExporter } from "./DataExporter";
-import { writeFileSync, existsSync, mkdirSync } from "fs";
-import { dirname } from "path";
+import { writeExportFile } from "../data/exportFiles";
 
 export class JsonExporter extends DataExporter {
   protected render(): string {
@@ -8,6 +7,6 @@ export class JsonExporter extends DataExporter {
   }
 
   protected save(): void {
-    writeFileSync("./users.json", this.result);
+    writeExportFile("json", this.result);
   }
 }

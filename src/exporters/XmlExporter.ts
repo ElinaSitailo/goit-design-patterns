@@ -1,13 +1,14 @@
+import { XMLBuilder } from "fast-xml-parser";
+import { writeExportFile } from "../data/exportFiles";
 import { DataExporter } from "./DataExporter";
-import { writeFileSync, existsSync, mkdirSync } from "fs";
-import { dirname } from "path";
 
 export class XmlExporter extends DataExporter {
   protected render(): string {
-    const usersXml = this.data.map(u => 
-      `  <user>\n    <id>${u.id}</id>\n    <name>${u.name}</name>\n    <email>${u.email}</email>\n    <phone>${u.phone}</phone>\n  </user>`
-    ).join("\n");
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<users>\n${usersXml}\n</users>`;
+    const builder = new XMLBuilder({ format: true });
+    const usersXml = builder.build({ users: { user: this.data } }) as string;
+    // XML parsers normalize literal carriage returns to line feeds.
+    const body = usersXml.replace(/\r/g, "&#13;").trimEnd();
+    return `<?xml version="1.0" encoding="UTF-8"?>\n${body}`;
   }
 
   protected afterRender(): void {
@@ -15,6 +16,6 @@ export class XmlExporter extends DataExporter {
   }
 
   protected save(): void {
-    writeFileSync("./users.xml", this.result);
+    writeExportFile("xml", this.result);
   }
 }

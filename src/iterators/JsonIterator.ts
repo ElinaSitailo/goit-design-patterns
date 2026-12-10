@@ -1,5 +1,5 @@
 import { readFileSync } from "fs";
-import { UserData } from "../data/UserData";
+import type { UserData } from "../data/UserData";
 
 export class JsonIterator implements Iterable<UserData> {
   private data: UserData[];

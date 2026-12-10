@@ -48,21 +48,29 @@
     └── main.ts
 ```
 
-**Запуск:**
+## Як працює експорт
 
-```
-npx ts-node ./src/main.ts
-```
+`DataExporter.export()` починає з `load()`, який завантажує користувачів із JSONPlaceholder. Далі `transform()` залишає поля `id`, `name`, `email`, `phone` і сортує записи за іменем. Кроки `beforeRender()`, `render()`, `afterRender()` та `save()` готують і зберігають результат у цьому порядку. `XmlExporter` використовує `afterRender()`, щоб додати в кінець файлу коментар із часом генерації.
 
-## Очікуваний результат \src\main.ts
+Щоб додати формат, створіть підклас `DataExporter`, реалізуйте `render()` і `save()` та додайте його екземпляр до списку `exporters` у `src/main.ts`. За потреби перевизначте `beforeRender()` або `afterRender()`.
 
-Після запуску демонстраційного файлу `main.ts` командою:
+## Як працюють ітератори
+
+`CsvIterator`, `JsonIterator` та `XmlIterator` приймають шлях до файлу, читають і розбирають його в конструкторі. Метод `[Symbol.iterator]()` дозволяє обійти записи через `for...of` у порядку збереження. CSV підтримує поля з комами, лапками й переносами рядків. XML підтримує порожні списки, а також списки з одним чи кількома користувачами.
+
+## Запуск
+
+Команди запускаються з кореня проєкту.
 
 ```bash
-npx ts-node ./src/main.ts
+npm install
+npm start
+npm run iterate
 ```
 
-повинні створитися три файли з відповідними форматами:
+`npm start` запускає `npx ts-node ./src/main.ts` і створює `dist/users.csv`, `dist/users.json` та `dist/users.xml`. Для цього потрібен доступ до API JSONPlaceholder. `npm run iterate` запускає `npx ts-node ./src/main-iterate.ts`, читає ці файли з `dist/` і виводить записи в консоль.
+
+## Очікуваний результат експорту
 
 **`users.csv`**
 

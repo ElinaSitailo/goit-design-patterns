@@ -1,0 +1,15 @@
+{
+  "name": "neo-design-patterns-hw-10",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Консольний TODO-застосунок із патерном Команда та історією undo/redo",
+  "scripts": {
+    "start": "ts-node ./src/main.ts",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
